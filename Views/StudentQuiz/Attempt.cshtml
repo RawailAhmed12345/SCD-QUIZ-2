@@ -1,0 +1,56 @@
+﻿@model List<SCD_QUIZ_2.Models.Question>
+
+@{
+    ViewData["Title"] = "Attempt Quiz";
+}
+
+<h2>Attempt Quiz</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        <strong>No questions found for this quiz.</strong><br />
+        Please contact the instructor or check back later.
+    </div>
+}
+else
+{
+    <form asp-action="Submit" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label for="studentName">Your Name:</label>
+            <input type="text" name="studentName" id="studentName" class="form-control" placeholder="Enter your name" required />
+        </div>
+
+        <input type="hidden" name="quizTitle" value="@Model.First().QuizTitle" />
+
+        <hr />
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="mb-3">
+                <p><strong>Q@(i + 1): @Model[i].QuestionText</strong></p>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answers[@i]" value="Option1" required />
+                    <label class="form-check-label">@Model[i].Option1</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answers[@i]" value="Option2" />
+                    <label class="form-check-label">@Model[i].Option2</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answers[@i]" value="Option3" />
+                    <label class="form-check-label">@Model[i].Option3</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answers[@i]" value="Option4" />
+                    <label class="form-check-label">@Model[i].Option4</label>
+                </div>
+            </div>
+            <hr />
+        }
+
+        <button type="submit" class="btn btn-success">Submit Quiz</button>
+    </form>
+}
